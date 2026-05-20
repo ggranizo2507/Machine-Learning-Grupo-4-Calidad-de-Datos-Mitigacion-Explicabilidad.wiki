@@ -20,7 +20,7 @@ El proyecto integra calidad de datos, preprocesamiento anti-leakage, explicabili
 **Institución:** Universidad de Especialidades Espíritu Santo (UEES)  
 **Programa:** Maestría en Machine Learning  
 **Asignatura:** Calidad de Datos, Mitigación de Sesgos y Explicabilidad  
-**Período:** 2025
+**Período:** 2026
 
 ---
 
