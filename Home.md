@@ -101,6 +101,6 @@ El estrés del desarrollador es una función de sus **condiciones laborales**, n
 
 <div align="center">
 
-**[📊 Ir a la Página 1 → Descripción del Problema y Dataset](1-Descripcion-del-Problema-y-Dataset)**
+**[📊 Ir a la Página 1 → Descripción del Problema y Dataset](1-Descripción-del-Problema-y-Dataset)**
 
 </div>
