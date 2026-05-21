@@ -45,8 +45,8 @@ Ridge Regression (α=1.0) con pipeline unificado: Winsorizer P5–P95 → Impute
 | MAE en test | **7.99 pts** |
 | Gap train→test | **0.50%** |
 | Mejora vs baseline | **56.7%** |
-| Δ RMSE por jornada | **≈ 1.03 pts** (< 3 pts ✅) |
-| Δ RMSE por edad | **≈ 0.48 pts** (< 3 pts ✅) |
+| Δ RMSE por jornada | **≈ 1.02 pts** (< 3 pts ✅) |
+| Δ RMSE por edad | **≈ 0.54 pts** (< 3 pts ✅) |
 | Técnicas XAI aplicadas | **5** |
 
 > **Nota:** Los valores incluyen `np.clip(0,100)` aplicado tras la predicción, exactamente como en el notebook Colab.
