@@ -1,4 +1,4 @@
-# Descripción del Proyecto
+# 01 — Descripción del Proyecto
 
 ## Objetivo
 
@@ -18,8 +18,9 @@ El proyecto integra calidad de datos, preprocesamiento anti-leakage, explicabili
 | **Christian Xavier Valle Maridueña** | LIME, PDP, Conclusiones, Documentación |
 
 **Institución:** Universidad de Especialidades Espíritu Santo (UEES)  
-**Programa:** Maestría en Machine Learning  
-**Asignatura:** Calidad de Datos, Mitigación de Sesgos y Explicabilidad  
+**Programa:** Maestría en Inteligencia Artificial 
+**Asignatura:** Machine Learning  
+**Tema:** Calidad de Datos, Mitigación de Sesgos y Explicabilidad  
 **Período:** 2026
 
 ---
@@ -57,4 +58,3 @@ El estrés de un desarrollador es principalmente función de sus **condiciones l
 - Modelo puntual — no captura acumulación temporal de estrés
 - Variables de contexto organizacional no incluidas (tipo de proyecto, cultura de equipo)
 - Error promedio de ± 10 puntos — no apto para decisiones individuales sin supervisión humana
-
