@@ -9,7 +9,7 @@
 ---
 
 > **Navegación:**  
-> [🏠 Inicio](Home) · **📊 Pág 1** · [⚙️ Pág 2 →](2-Metodologia-y-Preprocesamiento)
+> [🏠 Inicio](Home) · **📊 Pág 1** · [⚙️ Pág 2 →](2-Metodología-y-Preprocesamiento)
 
 ---
 
