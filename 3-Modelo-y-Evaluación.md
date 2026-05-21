@@ -168,6 +168,6 @@ NO es suficiente para diagnóstico médico individual.
 
 <div align="center">
 
-[← ⚙️ Pág 2 · Metodología](2-Metodología-y-Preprocesamiento) · **🤖 Pág 3** · [⚖️ Pág 4 · Equidad Algorítmica →](4-Equidad-Algoritmica)
+[← ⚙️ Pág 2 · Metodología](2-Metodología-y-Preprocesamiento) · **🤖 Pág 3** · [⚖️ Pág 4 · Equidad Algorítmica →](4-Equidad-Algorítmica)
 
 </div>
