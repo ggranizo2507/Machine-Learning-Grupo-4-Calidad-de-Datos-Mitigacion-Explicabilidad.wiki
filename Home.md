@@ -18,7 +18,7 @@ El proyecto integra calidad de datos, preprocesamiento anti-leakage, explicabili
 | **Christian Xavier Valle Maridueña** | LIME, PDP, Conclusiones, Documentación |
 
 **Institución:** Universidad de Especialidades Espíritu Santo (UEES)  
-**Programa:** Maestría en Inteligencia Artificial 
+**Programa:** Maestría en Inteligencia Artificial  
 **Asignatura:** Machine Learning  
 **Tema:** Calidad de Datos, Mitigación de Sesgos y Explicabilidad  
 **Período:** 2026
