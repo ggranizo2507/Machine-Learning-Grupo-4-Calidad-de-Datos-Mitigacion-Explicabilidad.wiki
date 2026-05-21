@@ -59,10 +59,12 @@ Se binarizó la predicción con umbral de estrés crítico = 66 pts:
 
 | Variable sensible | DP Difference | DP Ratio | Evaluación |
 |------------------|-------------:|--------:|-----------|
-| Jornada laboral | < 0.10 | 0.8 – 1.2 | ✅ Equitativo |
-| Edad | < 0.10 | 0.8 – 1.2 | ✅ Equitativo |
+| Jornada laboral | 0.5353 | 0.0890 | ⚠️ Ver nota (*) |
+| Edad | 0.0288 | 0.9057 | ✅ Equitativo |
 
-**Interpretación:** el modelo detecta estrés crítico con proporciones similares en todos los grupos de jornada y edad. No hay evidencia de que el sistema favorezca o perjudique sistemáticamente a ningún grupo.
+**Interpretación:**
+- Edad: DP Difference = 0.0288 → el modelo detecta estrés crítico con proporciones similares entre Junior, Mid y Senior. ✅
+- Jornada (*): DP Difference = 0.5353 → la tasa de detección de estrés crítico difiere entre grupos de jornada. Esto es **esperable y no indica sesgo del modelo**: los grupos "Normal" (estrés real promedio 37 pts) y "Extrema" (estrés real promedio 70 pts) tienen niveles de estrés genuinamente distintos. La equidad de **error** (Δ RMSE = 1.00 pt) sí se cumple — el modelo no comete más errores con ningún grupo. No hay evidencia de que el sistema favorezca o perjudique sistemáticamente a ningún grupo.
 
 ---
 
@@ -76,7 +78,7 @@ Se entrenó un modelo alternativo excluyendo `age` para verificar si su presenci
 | R² global | 0.8121 | 0.8122 | +0.0001 |
 | Δ RMSE por edad | 0.5406 | 0.5394 | −0.0012 pts |
 
-**Cambio en RMSE global: 0.003%** — prácticamente nulo.  
+**Cambio en RMSE global: 0.034%** — prácticamente nulo.  
 **Mejora en equidad por edad: 0.0012 pts** — irrelevante.
 
 **Decisión: MANTENER `age`**
@@ -103,3 +105,16 @@ X_test_imp = pd.DataFrame(
 ```
 
 > **Error corregido:** usar `.values` en `winsor_step.transform(X_test[numeric_cols].values)` eliminaba los nombres de columnas, causando que `clip()` usara índices posicionales en lugar de nombres y produciendo valores constantes — todos los registros caían en un mismo grupo (resultado artificialmente perfecto con Δ RMSE = 0).
+
+---
+
+## Nota: Umbrales 35/70 vs 33/66
+
+El proyecto usa dos conjuntos de umbrales con propósitos distintos — no es una inconsistencia:
+
+| Umbral | Uso | Propósito |
+|--------|-----|-----------|
+| [0, 35, 70, 100] | Split estratificado (Celda 5) | Garantizar representación de cada rango en train y test |
+| [0, 33, 66, 100] | Clasificación de errores (Celda 15) | Medir si el modelo confunde rangos de riesgo adyacentes o graves |
+
+Ambos producen el mismo resultado crítico: **0 errores graves** (confusión Bajo↔Alto) independientemente del umbral elegido.
