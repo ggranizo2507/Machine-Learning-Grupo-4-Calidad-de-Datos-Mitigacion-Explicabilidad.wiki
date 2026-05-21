@@ -47,12 +47,12 @@ Los desarrolladores se agruparon en 3 categorías según `daily_work_hours`:
 
 | Grupo | Criterio | Registros | RMSE |
 |:---|:---|:---:|:---:|
-| **Normal** | Percentil < 33% de horas | 444 | 10.60 |
-| **Alta** | Percentil 33–67% de horas | 456 | 10.12 |
-| **Extrema** | Percentil > 67% de horas | 443 | 9.66 |
+| **Normal** | Percentil < 33% de horas | 478 | 10.48 |
+| **Alta** | Percentil 33–67% de horas | 460 | 10.36 |
+| **Extrema** | Percentil > 67% de horas | 434 | 9.53 |
 | **Global** | Todos los grupos | 1,372 | 10.21 |
 
-**Δ RMSE entre grupos = 1.03 pts** — muy por debajo del umbral de 3 pts ✅
+**Δ RMSE entre grupos = 1.02 pts** — muy por debajo del umbral de 3 pts ✅
 
 > 💡 Curiosamente, el RMSE es *ligeramente menor* para el grupo de jornada extrema. Esto no indica que el modelo sea mejor para ellos — probablemente refleja que sus valores de estrés son más predecibles (casos más extremos y consistentes).
 
@@ -64,9 +64,9 @@ Los desarrolladores se agruparon en 3 generaciones según `age`:
 
 | Grupo | Criterio | Registros | RMSE |
 |:---|:---|:---:|:---:|
-| **Junior** | Percentil < 33% de edad | 463 | 10.52 |
-| **Mid** | Percentil 33–67% de edad | 454 | 10.00 |
-| **Senior** | Percentil > 67% de edad | 432 | 10.16 |
+| **Junior** | Percentil < 33% de edad | 463 | 10.48 |
+| **Mid** | Percentil 33–67% de edad | 477 | 9.93 |
+| **Senior** | Percentil > 67% de edad | 432 | 10.08 |
 | **Global** | Todos los grupos | 1,372 | 10.21 |
 
 **Δ RMSE entre grupos = 0.48 pts** — excelente equidad por edad ✅
