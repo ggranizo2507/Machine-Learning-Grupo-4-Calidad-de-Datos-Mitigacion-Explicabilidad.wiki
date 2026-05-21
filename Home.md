@@ -7,7 +7,7 @@
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ggranizo2507/Machine-Learning-Grupo-4-Developer-Burnout/blob/main/Calidad-de-Datos-Mitigacion-Explicabilidad_Grupo-4.ipynb)
 &nbsp;
-[![README](https://img.shields.io/badge/← Volver%20al%20README-F96167?style=flat)](../blob/main/README.md)
+[![README](https://img.shields.io/badge/%E2%86%90%20Volver%20al%20README-F96167?style=flat)](https://github.com/ggranizo2507/Machine-Learning-Grupo-4-Developer-Burnout#readme)
 
 </div>
 
