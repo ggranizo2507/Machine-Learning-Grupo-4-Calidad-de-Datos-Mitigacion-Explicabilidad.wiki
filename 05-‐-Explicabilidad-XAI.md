@@ -17,9 +17,9 @@
 Los coeficientes del modelo lineal revelan el efecto directo y lineal de cada variable sobre `stress_level`, en unidades estandarizadas (z-scores):
 
 ```
-daily_work_hours  → +12.86  (cada σ adicional de horas sube 12.86 pts de estrés)
-bugs_per_day      → +10.32
-meetings_per_day  →  +7.34
+daily_work_hours  → +12.60  (cada σ adicional de horas sube 12.86 pts de estrés)
+bugs_per_day      → +11.36
+meetings_per_day  →  +8.03
 sleep_hours       →  −5.43  (factor protector)
 caffeine_intake   →  +4.48
 screen_time       →  +3.21
@@ -92,8 +92,8 @@ El R² local de LIME varía entre instancias:
 | Rango R² local | Interpretación | Recomendación |
 |---------------|---------------|---------------|
 | > 0.85 | Alta fidelidad — explicación confiable | Usar directamente |
-| 0.60 – 0.85 | Fidelidad moderada — orientativo | Contrastar con SHAP |
-| < 0.60 | Baja fidelidad — zona compleja | Usar solo SHAP |
+| 0.40 – 0.85 | Fidelidad moderada — orientativo | Contrastar con SHAP |
+| < 0.40 | Baja fidelidad — zona compleja | Usar solo SHAP |
 
 **Rango observado en la muestra de test:** R² entre 0.32 y 0.96.
 
