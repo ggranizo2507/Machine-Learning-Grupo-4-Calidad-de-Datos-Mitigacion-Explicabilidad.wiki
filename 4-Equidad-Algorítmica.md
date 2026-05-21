@@ -9,7 +9,7 @@
 ---
 
 > **Navegación:**  
-> [🏠 Inicio](Home) · [← 🤖 Pág 3](3-Modelo-y-Evaluacion) · **⚖️ Pág 4** · [🔍 Pág 5 →](5-Explicabilidad-XAI)
+> [🏠 Inicio](Home) · [← 🤖 Pág 3](3-Modelo-y-Evaluación) · **⚖️ Pág 4** · [🔍 Pág 5 →](5-Explicabilidad-XAI)
 
 ---
 
@@ -134,6 +134,6 @@ Adicionalmente se calcularon métricas de paridad de predicción:
 
 <div align="center">
 
-[← 🤖 Pág 3 · Modelo y Evaluación](3-Modelo-y-Evaluacion) · **⚖️ Pág 4** · [🔍 Pág 5 · Explicabilidad XAI →](5-Explicabilidad-XAI)
+[← 🤖 Pág 3 · Modelo y Evaluación](3-Modelo-y-Evaluación) · **⚖️ Pág 4** · [🔍 Pág 5 · Explicabilidad XAI →](5-Explicabilidad-XAI)
 
 </div>
