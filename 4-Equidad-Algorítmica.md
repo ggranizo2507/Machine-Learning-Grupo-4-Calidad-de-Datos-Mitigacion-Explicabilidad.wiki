@@ -52,7 +52,7 @@ Los desarrolladores se agruparon en 3 categorías según `daily_work_hours`:
 | **Extrema** | Percentil > 67% de horas | 443 | 9.66 |
 | **Global** | Todos los grupos | 1,372 | 10.21 |
 
-**Δ RMSE entre grupos = 0.94 pts** — muy por debajo del umbral de 3 pts ✅
+**Δ RMSE entre grupos = 1.03 pts** — muy por debajo del umbral de 3 pts ✅
 
 > 💡 Curiosamente, el RMSE es *ligeramente menor* para el grupo de jornada extrema. Esto no indica que el modelo sea mejor para ellos — probablemente refleja que sus valores de estrés son más predecibles (casos más extremos y consistentes).
 
@@ -69,7 +69,7 @@ Los desarrolladores se agruparon en 3 generaciones según `age`:
 | **Senior** | Percentil > 67% de edad | 432 | 10.16 |
 | **Global** | Todos los grupos | 1,372 | 10.21 |
 
-**Δ RMSE entre grupos = 0.52 pts** — excelente equidad por edad ✅
+**Δ RMSE entre grupos = 0.48 pts** — excelente equidad por edad ✅
 
 > 💡 El modelo **no discrimina por edad**: comete errores prácticamente iguales para desarrolladores jóvenes, de mediana edad y senior. Esto es coherente con las correlaciones (r ≈ 0.007 entre `age` y `stress_level`).
 
