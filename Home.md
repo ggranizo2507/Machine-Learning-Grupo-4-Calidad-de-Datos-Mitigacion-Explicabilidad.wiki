@@ -7,7 +7,7 @@
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ggranizo2507/Machine-Learning-Grupo-4-Developer-Burnout/blob/main/Calidad-de-Datos-Mitigacion-Explicabilidad_Grupo-4.ipynb)
 &nbsp;
-[![README](https://img.shields.io/badge/%E2%86%90%20Volver%20al%20README-F96167?style=flat)](https://github.com/ggranizo2507/Machine-Learning-Grupo-4-Calidad-de-Datos-Mitigacion-Explicabilidad/blob/main/README.md)
+[![README](https://img.shields.io/badge/%E2%86%90%20Volver%20al%20README-F96167?style=flat)](https://github.com/ggranizo2507/Machine-Learning-Grupo-4-Developer-Burnout#readme)
 
 </div>
 
@@ -15,74 +15,44 @@
 
 ## 🗺️ Guía de Navegación
 
-Esta Wiki documenta de forma completa y pedagógica el proyecto de Machine Learning del **Grupo 4**. Puedes recorrerla en orden o saltar directamente a la sección que te interese.
-
-<div align="center">
-
-```
-🏠 Inicio (estás aquí)
-    │
-    ├──▶  📊 Pág 1 · Descripción del Problema y Dataset
-    │         │
-    │         ▼
-    ├──▶  ⚙️  Pág 2 · Metodología y Preprocesamiento
-    │         │
-    │         ▼
-    ├──▶  🤖  Pág 3 · Modelo y Evaluación
-    │         │
-    │         ▼
-    ├──▶  ⚖️  Pág 4 · Equidad Algorítmica
-    │         │
-    │         ▼
-    ├──▶  🔍  Pág 5 · Explicabilidad XAI
-    │         │
-    │         ▼
-    ├──▶  🧭  Pág 6 · Reflexión Ética
-    │         │
-    │         ▼
-    └──▶  ✅  Pág 7 · Conclusiones y Mejoras
-```
-
-</div>
-
----
-
-## 📖 Índice de Páginas
-
-| # | Página | Celdas | Descripción breve |
+| # | Página | Celdas | Descripción |
 |:---:|:---|:---:|:---|
-| — | **[🏠 Inicio](Home)** | — | Esta página: visión general y navegación |
-| 1 | **[📊 Descripción del Problema y Dataset](1-Descripción-del-Problema-y-Dataset)** | 3–4 | Burnout, dataset, EDA, calidad de datos |
-| 2 | **[⚙️ Metodología y Preprocesamiento](2-Metodología-y-Preprocesamiento)** | 5 | Flujo obligatorio, Pipeline, justificaciones |
-| 3 | **[🤖 Modelo y Evaluación](3-Modelo-y-Evaluación)** | 6–7 | Ridge, GridSearch, métricas, residuales |
-| 4 | **[⚖️ Equidad Algorítmica](4-Equidad-Algorítmica)** | 8–9 | Fairness, MetricFrame, mitigación de sesgo |
-| 5 | **[🔍 Explicabilidad XAI](5-Explicabilidad-XAI)** | 10–16 | SHAP, LIME, PDP, Coeficientes, Perfiles |
-| 6 | **[🧭 Reflexión Ética](6-Reflexión-Ética)** | 17 | Riesgos éticos, LOPDP, análisis crítico |
-| 7 | **[✅ Conclusiones y Mejoras](7-Conclusiones-y-Mejoras)** | 18–19 | Síntesis, recomendaciones, trabajo futuro |
+| — | **[🏠 Inicio](Home)** | — | Esta página |
+| 1 | **[📊 Descripción del Problema y Dataset](1-Descripción-del-Problema-y-Dataset)** | 3–4 | EDA, calidad de datos, leakage |
+| 2 | **[⚙️ Metodología y Preprocesamiento](2-Metodologóa-y-Preprocesamiento)** | 5 | Pipeline, `np.clip`, justificaciones |
+| 3 | **[🤖 Modelo y Evaluación](3-Modelo-y-Evaluación)** | 6–7 | Ridge, GridSearch, métricas corregidas |
+| 4 | **[⚖️ Equidad Algorítmica](4-Equidad-Algoritmica)** | 8–9 | Fairness, MetricFrame, mitigación |
+| 5 | **[🔍 Explicabilidad XAI](5-Explicabilidad-XAI)** | 10–16 | SHAP, LIME (fidelidad real), PDP |
+| 6 | **[🧭 Reflexión Ética](6-Reflexión-Ética)** | 17 | Riesgos, LOPDP, análisis crítico |
+| 7 | **[✅ Conclusiones y Mejoras](7-Conclusiones-y-Mejoras)** | 18–19 | Síntesis, recomendaciones |
 
 ---
 
-## 🎯 Resumen Ejecutivo del Proyecto
+## 🎯 Resumen Ejecutivo
 
 ### El Problema
-El **burnout laboral** en desarrolladores de software afecta al 52% del sector. Su detección tardía genera rotación de personal, errores críticos en producción y daños a la salud mental. El objetivo es predecir el nivel de estrés antes de que sea severo.
+Predecir el nivel de estrés (0–100) de un desarrollador a partir de métricas laborales, antes de que el burnout sea severo.
 
-### La Solución
-Un modelo de **Ridge Regression** entrenado sobre 7,000 registros de métricas laborales de desarrolladores, con un pipeline unificado que garantiza reproducibilidad, equidad y plena explicabilidad.
+### El Modelo
+Ridge Regression (α=1.0) con pipeline unificado: Winsorizer P5–P95 → Imputer(mean) → StandardScaler → Ridge → `np.clip(0,100)`
 
 ### Los Resultados
 
 | Métrica | Resultado |
 |:---|:---:|
 | R² en test | **0.81** |
-| RMSE en test | **10.21 pts** |
-| Gap train→test | **0.54%** |
-| Mejora vs baseline | **56.5%** |
-| Δ RMSE entre grupos | **< 1.0 pt** ✅ |
+| RMSE en test | **10.17 pts** |
+| MAE en test | **7.99 pts** |
+| Gap train→test | **0.50%** |
+| Mejora vs baseline | **56.7%** |
+| Δ RMSE por jornada | **≈ 1.03 pts** (< 3 pts ✅) |
+| Δ RMSE por edad | **≈ 0.48 pts** (< 3 pts ✅) |
 | Técnicas XAI aplicadas | **5** |
 
-### La Conclusión
-El estrés del desarrollador es una función de sus **condiciones laborales**, no de su perfil demográfico. La edad y los años de experiencia tienen correlación prácticamente nula con el estrés (r ≈ 0.006 y r ≈ −0.020), mientras que las horas de trabajo diario tienen r = 0.60.
+> **Nota:** Los valores incluyen `np.clip(0,100)` aplicado tras la predicción, exactamente como en el notebook Colab.
+
+### La Conclusión Central
+El estrés del desarrollador es función de sus **condiciones laborales** (horas trabajo r=0.60, bugs r=0.49, reuniones r=0.35), no de su perfil demográfico (edad r=0.007, experiencia r=−0.020).
 
 ---
 
@@ -97,7 +67,7 @@ El estrés del desarrollador es una función de sus **condiciones laborales**, n
 
 ---
 
-## 🏁 Empezar a leer
+## 🏁 Empezar
 
 <div align="center">
 
