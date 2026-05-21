@@ -9,7 +9,7 @@
 ---
 
 > **Navegación:**  
-> [🏠 Inicio](Home) · [← 🧭 Pág 6](6-Reflexion-Etica) · **✅ Pág 7**
+> [🏠 Inicio](Home) · [← 🧭 Pág 6](6-Reflexión-Ética) · **✅ Pág 7**
 
 ---
 
@@ -175,7 +175,7 @@ El modelo aprende qué intervenciones funcionan
 
 <div align="center">
 
-[← 🧭 Pág 6 · Reflexión Ética](6-Reflexion-Etica) · **✅ Pág 7** · [🏠 Volver al Inicio](Home)
+[← 🧭 Pág 6 · Reflexión Ética](6-Reflexión-Ética) · **✅ Pág 7** · [🏠 Volver al Inicio](Home)
 
 <br/><br/>
 
