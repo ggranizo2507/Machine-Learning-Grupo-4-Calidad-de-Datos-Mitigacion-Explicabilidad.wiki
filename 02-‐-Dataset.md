@@ -47,7 +47,7 @@ burnout_level = pd.cut(stress_level, bins=[0, 35, 70, 100],
 | Medium | 35.02 – 69.97 | Ninguno |
 | High | 70.01 – 100.00 | Ninguno |
 
-Un árbol de decisión con **solo `burnout_level`** como feature alcanza accuracy = **1.0000**.  
+Un árbol de decisión con **solo `burnout_level`** como feature alcanza accuracy = **1.0000**. Nota: como `burnout_level` es categórica, la correlación de Pearson no aplica — la relación correcta es de **discretización determinística**, no correlación.  
 **Decisión:** `burnout_level` se elimina en el Paso 2 del flujo obligatorio, antes del split.
 
 ---
@@ -70,10 +70,10 @@ Un árbol de decisión con **solo `burnout_level`** como feature alcanza accurac
 
 ```
 stress_level:
-  Media:    53.65
-  Mediana:  53.71
-  Std:      28.98
-  Skewness: ~0.00  (distribución casi uniforme)
+  Media:    53.66 (global)
+  Mediana:  ~53.7
+  Std:      23.44
+  Skewness: −0.06  (distribución casi uniforme, ligeramente negativa)
   Rango:    [0.00, 100.00]
 ```
 
