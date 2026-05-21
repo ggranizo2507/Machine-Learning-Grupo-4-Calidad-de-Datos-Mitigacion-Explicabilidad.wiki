@@ -5,11 +5,11 @@
 | Métrica | Train | Test | Interpretación |
 |---------|------:|-----:|----------------|
 | RMSE | 10.12 | 10.17 | Error promedio de ±10 pts en escala 0–100 |
-| MAE | — | 7.98 | Desviación absoluta media |
+| MAE | — | 7.99 | Desviación absoluta media |
 | R² | 0.813 | 0.812 | Explica el 81.2% de la varianza del estrés |
 | Gap train→test | — | **0.50%** | Sin overfitting (umbral: 15%) |
 | RMSE Baseline | — | 23.45 | DummyRegressor (predice siempre la media) |
-| Mejora vs Baseline | — | **56.5%** | Reducción del error respecto al baseline |
+| Mejora vs Baseline | — | **56.7%** | Reducción del error respecto al baseline |
 
 **Modelo:** Ridge Regression, `alpha = 1.0`  
 **Evaluado sobre:** 1,372 registros del test set (nunca vistos en entrenamiento)
@@ -76,14 +76,14 @@ Patrón esperado en modelos lineales — el modelo atrae las predicciones hacia 
 | Variable | Peso (%) | Dirección |
 |----------|--------:|----------|
 | `daily_work_hours` | **27.1%** | ↑ Aumenta estrés |
-| `bugs_per_day` | 19.8% | ↑ Aumenta estrés |
-| `meetings_per_day` | 14.1% | ↑ Aumenta estrés |
-| `sleep_hours` | 9.5% | ↓ Reduce estrés |
-| `caffeine_intake` | 7.8% | ↑ Aumenta estrés |
-| `screen_time` | 6.2% | ↑ Aumenta estrés |
-| `exercise_hours` | 5.1% | ↓ Reduce estrés |
-| `age` | 0.35% | Irrelevante |
-| `experience_years` | 0.26% | Irrelevante |
+| `bugs_per_day` | 24.41% | ↑ Aumenta estrés |
+| `meetings_per_day` | 17.26% | ↑ Aumenta estrés |
+| `sleep_hours` | 11.68% | ↓ Reduce estrés |
+| `caffeine_intake` | 9.63% | ↑ Aumenta estrés |
+| `screen_time` | 2.80% | ↑ Aumenta estrés |
+| `exercise_hours` | 6.29% | ↓ Reduce estrés |
+| `age` | 0.43% | Irrelevante |
+| `experience_years` | 0.32% | Irrelevante |
 
 ### Por Permutation Importance (Δ RMSE)
 
