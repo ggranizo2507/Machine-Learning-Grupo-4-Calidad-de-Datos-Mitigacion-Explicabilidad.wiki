@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📊 Página 1 · Descripción del Problema y Dataset
+# 📊 Descripción del Problema y Dataset
 
 **Celdas del notebook: 3 y 4**
 
