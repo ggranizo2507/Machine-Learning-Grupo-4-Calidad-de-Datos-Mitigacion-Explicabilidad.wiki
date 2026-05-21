@@ -9,7 +9,7 @@
 ---
 
 > **Navegación:**  
-> [🏠 Inicio](Home) · [← 📊 Pág 1](1-Descripcion-del-Problema-y-Dataset) · **⚙️ Pág 2** · [🤖 Pág 3 →](3-Modelo-y-Evaluacion)
+> [🏠 Inicio](Home) · [← 📊 Pág 1](1-Descripción-del-Problema-y-Dataset) · **⚙️ Pág 2** · [🤖 Pág 3 →](3-Modelo-y-Evaluación)
 
 ---
 
@@ -206,6 +206,6 @@ pipeline = Pipeline(steps=[
 
 <div align="center">
 
-[← 📊 Pág 1 · Descripción del Problema](1-Descripcion-del-Problema-y-Dataset) · **⚙️ Pág 2** · [🤖 Pág 3 · Modelo y Evaluación →](3-Modelo-y-Evaluacion)
+[← 📊 Pág 1 · Descripción del Problema](1-Descripción-del-Problema-y-Dataset) · **⚙️ Pág 2** · [🤖 Pág 3 · Modelo y Evaluación →](3-Modelo-y-Evaluación)
 
 </div>
