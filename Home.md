@@ -53,7 +53,7 @@ Esta Wiki documenta de forma completa y pedagógica el proyecto de Machine Learn
 |:---:|:---|:---:|:---|
 | — | **[🏠 Inicio](Home)** | — | Esta página: visión general y navegación |
 | 1 | **[📊 Descripción del Problema y Dataset](1-Descripción-del-Problema-y-Dataset)** | 3–4 | Burnout, dataset, EDA, calidad de datos |
-| 2 | **[⚙️ Metodología y Preprocesamiento](2-Metodologia-y-Preprocesamiento)** | 5 | Flujo obligatorio, Pipeline, justificaciones |
+| 2 | **[⚙️ Metodología y Preprocesamiento](2-Metodología-y-Preprocesamiento)** | 5 | Flujo obligatorio, Pipeline, justificaciones |
 | 3 | **[🤖 Modelo y Evaluación](3-Modelo-y-Evaluacion)** | 6–7 | Ridge, GridSearch, métricas, residuales |
 | 4 | **[⚖️ Equidad Algorítmica](4-Equidad-Algoritmica)** | 8–9 | Fairness, MetricFrame, mitigación de sesgo |
 | 5 | **[🔍 Explicabilidad XAI](5-Explicabilidad-XAI)** | 10–16 | SHAP, LIME, PDP, Coeficientes, Perfiles |
