@@ -1,60 +1,106 @@
-# 01 — Descripción del Proyecto
+<div align="center">
 
-## Objetivo
+# 🧠 Wiki — Predicción de Burnout en Desarrolladores
+### Grupo 4 · UEES · Maestría en IA · Machine Learning · Mayo 2026
 
-Desarrollar un modelo de Machine Learning supervisado capaz de predecir el nivel de estrés laboral (`stress_level`, escala 0–100) de desarrolladores de software, a partir de métricas de comportamiento que incluyen horas de trabajo, productividad, patrones de sueño y carga de reuniones.
+<br/>
 
-El proyecto integra calidad de datos, preprocesamiento anti-leakage, explicabilidad (XAI) y equidad algorítmica (fairness) como componentes de primer orden, no como añadidos opcionales.
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ggranizo2507/Machine-Learning-Grupo-4-Developer-Burnout/blob/main/Calidad-de-Datos-Mitigacion-Explicabilidad_Grupo-4.ipynb)
+&nbsp;
+[![README](https://img.shields.io/badge/← Volver%20al%20README-F96167?style=flat)](../blob/main/README.md)
 
----
-
-## Integrantes
-
-| Nombre | Responsabilidad principal |
-|--------|--------------------------|
-| **Eduardo Alejandro Ceballos Jijón** | EDA, Preprocesamiento, Metodología |
-| **Guillermo Leonidas Granizo Veintimilla** | Modelo Ridge, Evaluación, SHAP |
-| **José Farid Ulloa Manzur** | Fairness, Mitigación de Sesgo, Ética |
-| **Christian Xavier Valle Maridueña** | LIME, PDP, Conclusiones, Documentación |
-
-**Institución:** Universidad de Especialidades Espíritu Santo (UEES)  
-**Programa:** Maestría en Inteligencia Artificial  
-**Asignatura:** Machine Learning  
-**Tema:** Calidad de Datos, Mitigación de Sesgos y Explicabilidad  
-**Período:** 2026
+</div>
 
 ---
 
-## Tipo de Problema
+## 🗺️ Guía de Navegación
 
-**Regresión supervisada.** El target `stress_level` es una variable continua en el rango [0, 100], con distribución aproximadamente uniforme y skewness ≈ 0. No se requiere transformación del target.
+Esta Wiki documenta de forma completa y pedagógica el proyecto de Machine Learning del **Grupo 4**. Puedes recorrerla en orden o saltar directamente a la sección que te interese.
 
-La variable `burnout_level` (Low / Medium / High) fue identificada como **data leakage total** — es una discretización exacta de `stress_level` mediante `pd.cut([0, 35, 70, 100])`. Se eliminó antes del split.
+<div align="center">
+
+```
+🏠 Inicio (estás aquí)
+    │
+    ├──▶  📊 Pág 1 · Descripción del Problema y Dataset
+    │         │
+    │         ▼
+    ├──▶  ⚙️  Pág 2 · Metodología y Preprocesamiento
+    │         │
+    │         ▼
+    ├──▶  🤖  Pág 3 · Modelo y Evaluación
+    │         │
+    │         ▼
+    ├──▶  ⚖️  Pág 4 · Equidad Algorítmica
+    │         │
+    │         ▼
+    ├──▶  🔍  Pág 5 · Explicabilidad XAI
+    │         │
+    │         ▼
+    ├──▶  🧭  Pág 6 · Reflexión Ética
+    │         │
+    │         ▼
+    └──▶  ✅  Pág 7 · Conclusiones y Mejoras
+```
+
+</div>
 
 ---
 
-## Pregunta de Investigación
+## 📖 Índice de Páginas
 
-> ¿Es posible predecir el nivel de estrés de un desarrollador de software a partir de métricas de comportamiento laboral, con suficiente precisión para guiar intervenciones preventivas de bienestar organizacional?
+| # | Página | Celdas | Descripción breve |
+|:---:|:---|:---:|:---|
+| — | **[🏠 Inicio](Home)** | — | Esta página: visión general y navegación |
+| 1 | **[📊 Descripción del Problema y Dataset](1-Descripcion-del-Problema-y-Dataset)** | 3–4 | Burnout, dataset, EDA, calidad de datos |
+| 2 | **[⚙️ Metodología y Preprocesamiento](2-Metodologia-y-Preprocesamiento)** | 5 | Flujo obligatorio, Pipeline, justificaciones |
+| 3 | **[🤖 Modelo y Evaluación](3-Modelo-y-Evaluacion)** | 6–7 | Ridge, GridSearch, métricas, residuales |
+| 4 | **[⚖️ Equidad Algorítmica](4-Equidad-Algoritmica)** | 8–9 | Fairness, MetricFrame, mitigación de sesgo |
+| 5 | **[🔍 Explicabilidad XAI](5-Explicabilidad-XAI)** | 10–16 | SHAP, LIME, PDP, Coeficientes, Perfiles |
+| 6 | **[🧭 Reflexión Ética](6-Reflexion-Etica)** | 17 | Riesgos éticos, LOPDP, análisis crítico |
+| 7 | **[✅ Conclusiones y Mejoras](7-Conclusiones-y-Mejoras)** | 18–19 | Síntesis, recomendaciones, trabajo futuro |
 
 ---
 
-## Hipótesis
+## 🎯 Resumen Ejecutivo del Proyecto
 
-El estrés de un desarrollador es principalmente función de sus **condiciones laborales actuales** (horas trabajadas, carga de bugs, reuniones, sueño), y no de características demográficas inmutables (edad, años de experiencia). Esta hipótesis fue confirmada por el modelo: `age` y `experience_years` tienen impacto prácticamente nulo (coeficiente < 0.20).
+### El Problema
+El **burnout laboral** en desarrolladores de software afecta al 52% del sector. Su detección tardía genera rotación de personal, errores críticos en producción y daños a la salud mental. El objetivo es predecir el nivel de estrés antes de que sea severo.
+
+### La Solución
+Un modelo de **Ridge Regression** entrenado sobre 7,000 registros de métricas laborales de desarrolladores, con un pipeline unificado que garantiza reproducibilidad, equidad y plena explicabilidad.
+
+### Los Resultados
+
+| Métrica | Resultado |
+|:---|:---:|
+| R² en test | **0.81** |
+| RMSE en test | **10.21 pts** |
+| Gap train→test | **0.54%** |
+| Mejora vs baseline | **56.5%** |
+| Δ RMSE entre grupos | **< 1.0 pt** ✅ |
+| Técnicas XAI aplicadas | **5** |
+
+### La Conclusión
+El estrés del desarrollador es una función de sus **condiciones laborales**, no de su perfil demográfico. La edad y los años de experiencia tienen correlación prácticamente nula con el estrés (r ≈ 0.006 y r ≈ −0.020), mientras que las horas de trabajo diario tienen r = 0.60.
 
 ---
 
-## Alcance y Limitaciones
+## 👥 Equipo — Grupo 4
 
-**Alcance:**
-- Predicción de estrés individual a partir de 10 variables de comportamiento
-- Explicabilidad a nivel global (todo el dataset) e individual (cada predicción)
-- Verificación de equidad entre grupos de jornada laboral y edad
-- Reflexión ética sobre el uso responsable del sistema
+| Integrante | Sección en la exposición |
+|:---|:---|
+| **Eduardo Ceballos Jijón** | Introducción del Problema · Metodología |
+| **Guillermo Granizo Veintimilla** | Análisis del Modelo · Transparencia XAI |
+| **José Ulloa Manzur** | Equidad Algorítmica · Riesgos Éticos · Reflexión |
+| **Christian Valle Maridueña** | Mejoras al Modelo · Conclusiones · Cierre |
 
-**Limitaciones:**
-- Dataset sintético — requiere validación con datos reales (encuestas MBI)
-- Modelo puntual — no captura acumulación temporal de estrés
-- Variables de contexto organizacional no incluidas (tipo de proyecto, cultura de equipo)
-- Error promedio de ± 10 puntos — no apto para decisiones individuales sin supervisión humana
+---
+
+## 🏁 Empezar a leer
+
+<div align="center">
+
+**[📊 Ir a la Página 1 → Descripción del Problema y Dataset](1-Descripcion-del-Problema-y-Dataset)**
+
+</div>
