@@ -161,6 +161,6 @@ Incluir `burnout_level` como feature equivale a **entrenar el modelo con la resp
 
 <div align="center">
 
-[🏠 Inicio](Home) · **📊 Pág 1** · [⚙️ Pág 2 · Metodología y Preprocesamiento →](2-Metodologia-y-Preprocesamiento)
+[🏠 Inicio](Home) · **📊 Pág 1** · [⚙️ Pág 2 · Metodología y Preprocesamiento →](2-Metodología-y-Preprocesamiento)
 
 </div>
