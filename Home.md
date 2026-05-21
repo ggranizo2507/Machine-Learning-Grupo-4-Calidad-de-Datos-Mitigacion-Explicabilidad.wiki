@@ -57,7 +57,7 @@ Esta Wiki documenta de forma completa y pedagógica el proyecto de Machine Learn
 | 3 | **[🤖 Modelo y Evaluación](3-Modelo-y-Evaluación)** | 6–7 | Ridge, GridSearch, métricas, residuales |
 | 4 | **[⚖️ Equidad Algorítmica](4-Equidad-Algoritmica)** | 8–9 | Fairness, MetricFrame, mitigación de sesgo |
 | 5 | **[🔍 Explicabilidad XAI](5-Explicabilidad-XAI)** | 10–16 | SHAP, LIME, PDP, Coeficientes, Perfiles |
-| 6 | **[🧭 Reflexión Ética](6-Reflexion-Etica)** | 17 | Riesgos éticos, LOPDP, análisis crítico |
+| 6 | **[🧭 Reflexión Ética](6-Reflexión-Etica)** | 17 | Riesgos éticos, LOPDP, análisis crítico |
 | 7 | **[✅ Conclusiones y Mejoras](7-Conclusiones-y-Mejoras)** | 18–19 | Síntesis, recomendaciones, trabajo futuro |
 
 ---
