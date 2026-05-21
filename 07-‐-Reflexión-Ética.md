@@ -18,8 +18,8 @@ El análisis SHAP y los PDP revelaron que el modelo opera como una suma ponderad
 
 | Variable | Impacto | Interpretación |
 |----------|---------|----------------|
-| Edad | Irrelevante (0.35%) | El estrés no depende de quién eres |
-| Años de experiencia | Irrelevante (0.26%) | Sino de tus condiciones actuales |
+| Edad | Irrelevante (0.43%) | El estrés no depende de quién eres |
+| Años de experiencia | Irrelevante (0.32%) | Sino de tus condiciones actuales |
 
 **Conclusión:** el estrés no es un destino inevitable para ciertos perfiles demográficos. Es una consecuencia de las condiciones de trabajo actuales. **La responsabilidad recae sobre la organización, no sobre el individuo.**
 
