@@ -9,7 +9,7 @@
 ---
 
 > **Navegación:**  
-> [🏠 Inicio](Home) · [← ⚖️ Pág 4](4-Equidad-Algoritmica) · **🔍 Pág 5** · [🧭 Pág 6 →](6-Reflexion-Etica)
+> [🏠 Inicio](Home) · [← ⚖️ Pág 4](4-Equidad-Algorítmica) · **🔍 Pág 5** · [🧭 Pág 6 →](6-Reflexión-Ética)
 
 ---
 
@@ -202,6 +202,6 @@ El modelo fue probado con **5 perfiles sintéticos** que representan arquetipos 
 
 <div align="center">
 
-[← ⚖️ Pág 4 · Equidad Algorítmica](4-Equidad-Algoritmica) · **🔍 Pág 5** · [🧭 Pág 6 · Reflexión Ética →](6-Reflexion-Etica)
+[← ⚖️ Pág 4 · Equidad Algorítmica](4-Equidad-Algorítmica) · **🔍 Pág 5** · [🧭 Pág 6 · Reflexión Ética →](6-Reflexión-Ética)
 
 </div>
