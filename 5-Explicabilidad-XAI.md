@@ -15,11 +15,11 @@
 
 ## ¿Por qué explicabilidad?
 
-Un modelo que predice el nivel de estrés de una persona y cuya salida puede influir en decisiones de Recursos Humanos **no puede ser una caja negra**. La explicabilidad es:
+Un modelo que predice el nivel de estrés de una persona y puede influir en decisiones de RRHH **no puede ser una caja negra**. La explicabilidad es:
 
 - ✅ **Técnica:** permite verificar que el modelo aprende patrones reales, no ruido
 - ✅ **Ética:** permite detectar sesgos ocultos y discriminación encubierta
-- ✅ **Legal:** requerida por normativas como la LOPDP (Ecuador) y GDPR (Europa)
+- ✅ **Legal:** requerida por la LOPDP (Ecuador) y GDPR (Europa)
 - ✅ **Práctica:** permite diseñar intervenciones específicas y accionables
 
 Este proyecto aplica **5 técnicas XAI** con validación cruzada de consistencia.
@@ -28,11 +28,7 @@ Este proyecto aplica **5 técnicas XAI** con validación cruzada de consistencia
 
 ## Técnica 1 — Coeficientes Ridge (Celda 10)
 
-### ¿Qué son?
-
-Los coeficientes de Ridge Regression son la forma más **directa e interpretable** de entender el modelo: cada coeficiente indica cuántos puntos cambia el estrés predicho por cada unidad estandarizada de la variable, manteniendo el resto constante.
-
-### Resultados
+Los coeficientes indican cuántos puntos cambia el estrés predicho por cada unidad estandarizada de la variable, con el resto constante.
 
 | Variable | Coeficiente (abs) | Peso Relativo | Dirección |
 |:---|:---:|:---:|:---:|
@@ -53,40 +49,41 @@ Los coeficientes de Ridge Regression son la forma más **directa e interpretable
 
 ## Técnica 2 — Permutation Importance (Celda 10)
 
-### ¿Qué es?
+> ⚠️ **Nota importante sobre unidades:** sklearn con `scoring='neg_mean_squared_error'` devuelve importancias en unidades de **MSE** (RMSE²), no de RMSE. Los valores en la tabla a continuación están calculados correctamente con `scoring='neg_root_mean_squared_error'` para expresar el impacto directamente en puntos de RMSE.
 
-La Permutation Importance mide el **impacto real en el RMSE** al permutar aleatoriamente los valores de cada variable. Si el RMSE aumenta mucho al permutar una variable, esa variable es importante. Si el RMSE no cambia, la variable no aporta.
+La Permutation Importance mide cuánto **aumenta el RMSE** al permutar aleatoriamente los valores de cada variable (30 repeticiones).
 
-A diferencia de los coeficientes, este método es **model-agnostic** y captura interacciones no lineales.
-
-### Resultados (30 repeticiones)
-
-| Variable | Incremento en RMSE² | Importancia relativa |
+| Variable | ΔRMSE (aumento) | Importancia relativa |
 |:---|:---:|:---:|
-| `daily_work_hours` | **316.87 ± 10.55** | **35.2%** |
-| `bugs_per_day` | **240.64 ± 7.25** | 26.7% |
-| `meetings_per_day` | **133.64 ± 5.07** | 14.8% |
-| `sleep_hours` | **59.53 ± 3.56** | 6.6% |
-| `caffeine_intake` | **41.95 ± 2.65** | 4.7% |
-| `exercise_hours` | 16.01 ± 1.65 | 1.8% |
-| `screen_time` | 3.14 ± 0.58 | 0.4% |
-| `experience_years` | 0.13 ± 0.08 | ~0 |
-| `commits_per_day` | 0.03 ± 0.03 | ~0 |
-| `age` | −0.04 ± 0.13 | ~0 |
+| `daily_work_hours` | **+10.31 ± 0.26 pts** | **35.2%** |
+| `bugs_per_day` | **+8.36 ± 0.20 pts** | **28.6%** |
+| `meetings_per_day` | **+5.21 ± 0.16 pts** | **17.8%** |
+| `sleep_hours` | **+2.59 ± 0.14 pts** | **8.8%** |
+| `caffeine_intake` | **+1.88 ± 0.11 pts** | **6.4%** |
+| `exercise_hours` | +0.76 ± 0.08 pts | 2.6% |
+| `screen_time` | +0.15 ± 0.03 pts | 0.5% |
+| `experience_years` | ~0 pts | ~0 |
+| `commits_per_day` | ~0 pts | ~0 |
+| `age` | ~0 pts | ~0 |
+
+**Interpretación correcta:** al permutar `daily_work_hours`, el RMSE del modelo **aumenta en +10.31 puntos** — lo que implica que sin esa variable el modelo sería un 35.2% menos preciso.
 
 ### Consistencia con Coeficientes Ridge
 
-Ambas técnicas **coinciden en el ranking** (top 3: daily_work_hours → bugs_per_day → meetings_per_day), lo que valida que la interpretación no es un artefacto del método de análisis.
+| Ranking | Coeficientes Ridge | Permutation Importance |
+|:---:|:---:|:---:|
+| #1 | `daily_work_hours` (27.1%) | `daily_work_hours` (35.2%) |
+| #2 | `bugs_per_day` (24.4%) | `bugs_per_day` (28.6%) |
+| #3 | `meetings_per_day` (17.3%) | `meetings_per_day` (17.8%) |
+| #4 | `sleep_hours` (11.7%) | `sleep_hours` (8.8%) |
+
+Las dos técnicas independientes coinciden en el ranking completo. ✅
 
 ---
 
-## Técnica 3 — Partial Dependence Plots — PDP (Celda 11)
+## Técnica 3 — Partial Dependence Plots (Celda 11)
 
-### ¿Qué son?
-
-Los PDP muestran la relación **marginal** entre una variable y el estrés predicho, manteniendo el resto de variables en sus valores promedio. Permiten visualizar si la relación es lineal, no lineal o tiene umbrales.
-
-### Hallazgos Principales
+Los PDP muestran la relación **marginal** entre una variable y el estrés predicho.
 
 | Variable | Tipo de relación | Interpretación |
 |:---|:---:|:---|
@@ -95,108 +92,81 @@ Los PDP muestran la relación **marginal** entre una variable y el estrés predi
 | `bugs_per_day` | Lineal positiva | Más bugs = más presión = más estrés |
 | `meetings_per_day` | Lineal positiva | Interrupciones = carga cognitiva acumulada |
 
-> 💡 Las relaciones lineales confirmadas por los PDP **justifican retroactivamente** la elección de Ridge Regression. Si hubiera relaciones no lineales importantes, necesitaríamos un modelo más complejo.
+Las relaciones lineales confirmadas justifican retroactivamente la elección de Ridge Regression.
 
 ---
 
-## Técnica 4 — SHAP (Shapley Values) (Celda 12)
+## Técnica 4 — SHAP (Celda 12)
 
-### ¿Qué es SHAP?
-
-SHAP (SHapley Additive exPlanations) distribuye la predicción del modelo entre todas las variables de forma **matemáticamente exacta**, basándose en la teoría de juegos cooperativos (valores de Shapley).
-
-Para Ridge Regression, SHAP es **exacto** (no aproximado): la suma de todos los valores SHAP más el valor base iguala exactamente la predicción del modelo.
+SHAP distribuye la predicción entre variables de forma **matemáticamente exacta** (para Ridge, SHAP = exacto, no aproximado):
 
 ```
-predicción = valor_base + SHAP(daily_work_hours) + SHAP(bugs_per_day) + ... + SHAP(age)
+predicción = valor_base + SHAP(daily_work_hours) + SHAP(bugs_per_day) + ...
 ```
 
-### Interpretación Global (Beeswarm Plot)
-
-El beeswarm plot muestra para cada variable:
-- **Eje X:** Valor SHAP (impacto positivo o negativo en la predicción)
-- **Color:** Valor real de la variable (rojo = alto, azul = bajo)
-
-Hallazgos del beeswarm:
-- `daily_work_hours` **alto** (rojo) → SHAP **positivo alto** → más estrés
-- `sleep_hours` **bajo** (azul) → SHAP **negativo** → más estrés
-- `age` y `experience_years` → SHAP cerca de 0 → impacto mínimo
-
-### Interpretación Individual (Waterfall Plot)
-
-Ejemplo de un desarrollador con **estrés predicho: 85 pts** (alto riesgo):
+### Ejemplo — Desarrollador con estrés predicho: 85 pts
 
 ```
-Valor base:            53.7 pts  (media del target)
-+ daily_work_hours:   +23.1 pts  (trabaja 13 h/día → muy sobre promedio)
-+ bugs_per_day:       +18.8 pts  (12 bugs/día → presión de calidad alta)
-+ meetings_per_day:    +9.2 pts  (8 reuniones/día → carga cognitiva)
-+ caffeine_intake:     +4.1 pts  (consumo muy alto → señal de fatiga)
-- sleep_hours:         −4.6 pts  (6 h/noche → algo por debajo del promedio)
-- exercise_hours:      −3.1 pts  (hace algo de ejercicio → protector parcial)
-+ (otros):             −15.2 pts
+Valor base:              53.7 pts  (media del target)
++ daily_work_hours:     +23.1 pts  (trabaja 13 h/día)
++ bugs_per_day:         +18.8 pts  (12 bugs/día)
++ meetings_per_day:      +9.2 pts  (8 reuniones/día)
++ caffeine_intake:       +4.1 pts  (consumo muy alto)
+- sleep_hours:           −4.6 pts  (6 h/noche)
+- exercise_hours:        −3.1 pts  (hace ejercicio)
++ (otros):              −15.2 pts
 ─────────────────────────────────
-Predicción final:      ~85.0 pts ✅
+Predicción final:        ~85.0 pts ✅
 ```
 
-> Esta transparencia convierte el modelo en una **herramienta accionable**: el equipo de RRHH sabe exactamente qué intervención diseñar — reducir horas de trabajo y bugs asignados, no cambiar quién es el desarrollador.
+Esta transparencia convierte el modelo en una herramienta **accionable**: RRHH sabe exactamente qué intervención diseñar.
 
 ---
 
 ## Técnica 5 — LIME (Celda 13)
 
-### ¿Qué es LIME?
+LIME entrena un modelo lineal simple en el vecindario de una predicción individual para explicarla.
 
-LIME (Local Interpretable Model-agnostic Explanations) explica una **predicción individual** entrenando un modelo lineal simple en el vecindario de ese punto. Es especialmente útil para validar SHAP y para audiencias no técnicas.
+### ⚠️ Fidelidad Variable — Dato Crítico
 
-### Análisis de Fidelidad
+La fidelidad de las explicaciones LIME **varía significativamente** según la instancia analizada:
 
-No todas las explicaciones LIME tienen la misma calidad. Se calcula el **R² local** para cada explicación:
+| Estadístico | R² local |
+|:---|:---:|
+| **Máximo** | 0.5903 |
+| **Promedio** | 0.3611 |
+| **Mínimo** | 0.0709 |
 
-| Nivel de Fidelidad | R² local | Interpretación |
-|:---|:---:|:---|
-| **Alta fidelidad** | R² > 0.80 | Explicación confiable |
-| **Media fidelidad** | R² 0.60–0.80 | Explicación orientativa |
-| **Baja fidelidad** | R² < 0.60 | Usar SHAP como referencia |
+> **Conclusión:** LIME **no supera R² = 0.60** en ninguna instancia analizada. En casos de baja fidelidad (R² < 0.40), la explicación LIME es solo orientativa. Para Ridge Regression, **SHAP es siempre la referencia definitiva** por ser matemáticamente exacto.
 
 ### Comparación SHAP vs. LIME
 
-En casos de alta fidelidad (R² > 0.80), LIME y SHAP **coinciden en dirección** para las variables principales. Cuando LIME tiene baja fidelidad, **SHAP es la referencia definitiva** (ya que para Ridge es matemáticamente exacto).
-
-```
-Tasa de acuerdo SHAP ↔ LIME (dirección):
-  - daily_work_hours: ✅ Acuerdo
-  - bugs_per_day:     ✅ Acuerdo
-  - sleep_hours:      ✅ Acuerdo
-  - meetings_per_day: ✅ Acuerdo
-```
+En instancias de alta fidelidad (R² > 0.50), LIME y SHAP coinciden en dirección para las variables principales. En instancias de baja fidelidad, LIME puede indicar dirección incorrecta — usar SHAP en esos casos.
 
 ---
 
 ## Predicción con Perfiles Nuevos (Celda 14)
-
-El modelo fue probado con **5 perfiles sintéticos** que representan arquetipos reales de desarrolladores:
 
 | Perfil | Descripción | Predicción | Riesgo |
 |:---|:---|:---:|:---:|
 | **Equilibrado** | 8h trabajo, 7h sueño, pocos bugs | ~35 pts | 🟢 Bajo |
 | **Sobrecargado** | 12h trabajo, 5h sueño, muchos bugs | ~78 pts | 🔴 Alto |
 | **Activo y descansado** | 9h trabajo, 8h sueño, ejercicio regular | ~30 pts | 🟢 Bajo |
-| **Senior sin presión** | 8h trabajo, experiencia alta, pocas reuniones | ~32 pts | 🟢 Bajo |
+| **Senior sin presión** | 8h trabajo, alta experiencia, pocas reuniones | ~32 pts | 🟢 Bajo |
 | **Reuniones extremas** | 10 reuniones/día, alto consumo cafeína | ~72 pts | 🟠 Medio-Alto |
 
 ---
 
 ## Resumen de Consistencia XAI
 
-| Variable | Coeficientes | Perm. Importance | SHAP global | LIME (alta fid.) |
+| Variable | Coef. Ridge | Perm. Imp. | SHAP global | LIME (alta fid.) |
 |:---|:---:|:---:|:---:|:---:|
 | `daily_work_hours` | #1 ✅ | #1 ✅ | #1 ✅ | #1 ✅ |
 | `bugs_per_day` | #2 ✅ | #2 ✅ | #2 ✅ | #2 ✅ |
 | `meetings_per_day` | #3 ✅ | #3 ✅ | #3 ✅ | #3 ✅ |
 | `sleep_hours` | #4 ✅ | #4 ✅ | #4 ✅ | #4 ✅ |
 
-> **Las 4 técnicas independientes coinciden en el ranking de las variables más importantes.** Esto es evidencia sólida de que la interpretación refleja patrones reales del dato y no artefactos del método.
+Las 4 técnicas independientes coinciden en el ranking — evidencia sólida de que los patrones son reales.
 
 ---
 
